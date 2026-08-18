@@ -192,21 +192,21 @@ export default function AdminVideosPage() {
   return (
     <div>
       <section className="mb-8 max-w-lg">
-        <h2 className="font-semibold mb-3">Upload New Video</h2>
+        <h2 className="font-title-lg text-title-lg text-on-surface mb-3">Upload New Video</h2>
         <form onSubmit={handleUpload} className="flex flex-col gap-3">
           <input
             type="text"
             placeholder="Title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="px-3 py-2 rounded border border-black/[.08] dark:border-white/[.145] bg-transparent text-sm"
+            className="px-3 py-2 rounded border border-outline-variant/30 bg-surface-container text-on-surface placeholder:text-on-surface-variant text-sm focus:outline-none focus:border-primary"
             disabled={uploading}
           />
           <textarea
             placeholder="Description (optional)"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="px-3 py-2 rounded border border-black/[.08] dark:border-white/[.145] bg-transparent text-sm"
+            className="px-3 py-2 rounded border border-outline-variant/30 bg-surface-container text-on-surface placeholder:text-on-surface-variant text-sm focus:outline-none focus:border-primary"
             rows={3}
             disabled={uploading}
           />
@@ -214,13 +214,13 @@ export default function AdminVideosPage() {
             type="file"
             accept="video/mp4,video/quicktime,video/webm,video/x-matroska"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            className="text-sm"
+            className="text-sm text-on-surface-variant"
             disabled={uploading}
           />
           {uploadProgress !== null && (
-            <div className="w-full h-2 rounded bg-black/[.08] dark:bg-white/[.145] overflow-hidden">
+            <div className="w-full h-2 rounded bg-surface-elevated overflow-hidden">
               <div
-                className="h-full bg-blue-600 transition-all"
+                className="h-full bg-primary transition-all"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
@@ -229,7 +229,7 @@ export default function AdminVideosPage() {
           <button
             type="submit"
             disabled={uploading || !!processingVideoId}
-            className="px-4 py-2 rounded-full bg-black text-white dark:bg-white dark:text-black text-sm disabled:opacity-50"
+            className="px-4 py-2 rounded-full bg-primary text-on-primary text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
           >
             {uploading
               ? `Uploading... ${uploadProgress ?? 0}%`
@@ -241,14 +241,14 @@ export default function AdminVideosPage() {
       </section>
 
       <section>
-        <h2 className="font-semibold mb-3">Videos</h2>
+        <h2 className="font-title-lg text-title-lg text-on-surface mb-3">Videos</h2>
         {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
         {loading ? (
-          <p className="text-sm">Loading videos...</p>
+          <p className="text-sm text-on-surface-variant">Loading videos...</p>
         ) : (
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="text-left border-b border-black/[.08] dark:border-white/[.145]">
+              <tr className="text-left border-b border-outline-variant/30 text-on-surface-variant">
                 <th className="py-2 pr-4">Thumbnail</th>
                 <th className="py-2 pr-4">Title</th>
                 <th className="py-2 pr-4">Status</th>
@@ -261,7 +261,7 @@ export default function AdminVideosPage() {
               {videos.map((video) => (
                 <tr
                   key={video._id}
-                  className="border-b border-black/[.05] dark:border-white/[.08]"
+                  className="border-b border-outline-variant/20"
                 >
                   <td className="py-2 pr-4">
                     {video.thumbnailUrl ? (
@@ -272,7 +272,7 @@ export default function AdminVideosPage() {
                         className="w-24 h-14 object-cover rounded"
                       />
                     ) : (
-                      <div className="w-24 h-14 rounded bg-black/[.05] dark:bg-white/[.08]" />
+                      <div className="w-24 h-14 rounded bg-surface-elevated" />
                     )}
                   </td>
                   <td className="py-2 pr-4">

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { useAuthModal } from '@/context/AuthModalContext';
 
 interface DropdownState {
   movies: boolean;
@@ -11,6 +12,7 @@ interface DropdownState {
 }
 
 export function Navbar() {
+  const { isLoggedIn, isAdmin, openModal, logout } = useAuthModal();
   const [dropdowns, setDropdowns] = useState<DropdownState>({
     movies: false,
     anime: false,
@@ -55,7 +57,7 @@ export function Navbar() {
     { label: 'My Profile', href: '/profile' },
     { label: 'Upload Video', href: '/upload' },
     { label: 'My List', href: '/my-list' },
-    { label: 'Logout', href: '/logout' }
+    ...(isAdmin ? [{ label: 'Admin Panel', href: '/admin/users' }] : []),
   ];
 
   return (
@@ -200,32 +202,59 @@ export function Navbar() {
             <span className="material-symbols-outlined">notifications</span>
           </button>
 
-          {/* Profile Dropdown */}
-          <div className="relative">
-            <button
-              onClick={() => toggleDropdown('profile')}
-              className="w-10 h-10 rounded-full overflow-hidden border-2 border-transparent hover:border-primary transition-colors"
-            >
-              <img
-                alt="User profile avatar"
-                className="w-full h-full object-cover"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKoA_mEReZpijFxfJG_ilcGaFD4i0ZKKLNN31DOpEKTqXAA0ehmrkbHAH9030UxBEJLst9mFIskF3AKiScaSbP1rSIXoNkukjW1Li-FYLJ_SJqLSXwGXTXssDfpFzxHwdE-HmvZ83Bffxs4nuG2NZY1V6w-HZdgbw47jrxdaOE4KOViqWpe2POaEJazsI1BTs0WIBVOHf_4q7XYXcZAZwDj2rvSd99cTXKNTccL2qfTF8H1j-r7yZWeA-Xn0wtvu0BFM_Uy0Ntrhs"
-              />
-            </button>
-            {dropdowns.profile && (
-              <div className="absolute top-full right-0 mt-2 w-48 bg-surface-container border border-outline-variant/30 rounded-lg shadow-lg py-2 z-50">
-                {profileOptions.map(option => (
-                  <Link
-                    key={option.label}
-                    href={option.href}
-                    className="block px-4 py-2 text-on-surface-variant hover:bg-surface-elevated hover:text-primary transition-colors font-label-sm text-label-sm cursor-pointer"
+          {isLoggedIn ? (
+            /* Profile Dropdown */
+            <div className="relative">
+              <button
+                onClick={() => toggleDropdown('profile')}
+                className="w-10 h-10 rounded-full overflow-hidden border-2 border-transparent hover:border-primary transition-colors"
+              >
+                <img
+                  alt="User profile avatar"
+                  className="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKoA_mEReZpijFxfJG_ilcGaFD4i0ZKKLNN31DOpEKTqXAA0ehmrkbHAH9030UxBEJLst9mFIskF3AKiScaSbP1rSIXoNkukjW1Li-FYLJ_SJqLSXwGXTXssDfpFzxHwdE-HmvZ83Bffxs4nuG2NZY1V6w-HZdgbw47jrxdaOE4KOViqWpe2POaEJazsI1BTs0WIBVOHf_4q7XYXcZAZwDj2rvSd99cTXKNTccL2qfTF8H1j-r7yZWeA-Xn0wtvu0BFM_Uy0Ntrhs"
+                />
+              </button>
+              {dropdowns.profile && (
+                <div className="absolute top-full right-0 mt-2 w-48 bg-surface-container border border-outline-variant/30 rounded-lg shadow-lg py-2 z-50">
+                  {profileOptions.map(option => (
+                    <Link
+                      key={option.label}
+                      href={option.href}
+                      onClick={() => closeDropdown('profile')}
+                      className="block px-4 py-2 text-on-surface-variant hover:bg-surface-elevated hover:text-primary transition-colors font-label-sm text-label-sm cursor-pointer"
+                    >
+                      {option.label}
+                    </Link>
+                  ))}
+                  <button
+                    onClick={() => {
+                      closeDropdown('profile');
+                      logout();
+                    }}
+                    className="w-full text-left px-4 py-2 text-on-surface-variant hover:bg-surface-elevated hover:text-primary transition-colors font-label-sm text-label-sm cursor-pointer"
                   >
-                    {option.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => openModal('login')}
+                className="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md"
+              >
+                Login
+              </button>
+              <button
+                onClick={() => openModal('signup')}
+                className="bg-primary text-on-primary rounded-full px-4 py-2 font-label-md text-label-md hover:opacity-90 transition-opacity"
+              >
+                Sign up
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </nav>

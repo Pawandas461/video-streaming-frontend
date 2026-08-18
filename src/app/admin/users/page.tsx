@@ -70,7 +70,7 @@ export default function AdminUsersPage() {
   };
 
   if (loading) {
-    return <p className="text-sm">Loading users...</p>;
+    return <p className="text-sm text-on-surface-variant">Loading users...</p>;
   }
 
   return (
@@ -78,7 +78,7 @@ export default function AdminUsersPage() {
       {error && <p className="text-red-500 text-sm mb-4">{error}</p>}
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="text-left border-b border-black/[.08] dark:border-white/[.145]">
+          <tr className="text-left border-b border-outline-variant/30 text-on-surface-variant">
             <th className="py-2 pr-4">Email</th>
             <th className="py-2 pr-4">Role</th>
             <th className="py-2 pr-4">Created</th>
@@ -87,14 +87,14 @@ export default function AdminUsersPage() {
         </thead>
         <tbody>
           {users.map((user) => (
-            <tr key={user._id} className="border-b border-black/[.05] dark:border-white/[.08]">
+            <tr key={user._id} className="border-b border-outline-variant/20">
               <td className="py-2 pr-4">{user.email}</td>
               <td className="py-2 pr-4 capitalize">{user.role}</td>
               <td className="py-2 pr-4">{new Date(user.createdAt).toLocaleDateString()}</td>
               <td className="py-2 pr-4 flex gap-2">
                 <button
                   onClick={() => toggleRole(user)}
-                  className="px-3 py-1 rounded-full border border-black/[.08] dark:border-white/[.145] hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] text-xs"
+                  className="px-3 py-1 rounded-full border border-outline-variant/30 text-on-surface-variant hover:bg-surface-elevated hover:text-primary transition-colors text-xs"
                 >
                   {user.role === "admin" ? "Demote to user" : "Promote to admin"}
                 </button>
